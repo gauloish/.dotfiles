@@ -1,4 +1,4 @@
---- Code formatting with conform.nvim, auto-format on save, and manual `<leader>gf`.
+--- Code formatting with conform.nvim, auto-format on save, and manual `<leader>cf`.
 
 ---@type LazySpec
 return {
@@ -7,7 +7,7 @@ return {
 	cmd = { "ConformInfo" },
 	keys = {
 		{
-			"<leader>gf",
+			"<leader>cf",
 			function()
 				require("conform").format({ async = true, lsp_format = "fallback" })
 			end,

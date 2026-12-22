@@ -1,4 +1,5 @@
---- Native Lua statusline reproducing the minimal layout formerly built with feline.nvim.
+--- Native Lua statusline reproducing the minimal layout formerly built with feline.nvim,
+--- enriched with optional zero-overhead indicators for Grapple, DAP, Overseer, Python venv, and macros.
 
 local M = {}
 
@@ -48,6 +49,14 @@ local MINIMAL_FILETYPES = {
 	qf = true,
 	help = true,
 	checkhealth = true,
+	aerial = true,
+	trouble = true,
+	["dap-view"] = true,
+	["neotest-summary"] = true,
+	OverseerList = true,
+	dbui = true,
+	codecompanion = true,
+	snacks_dashboard = true,
 }
 
 --- Escape percent signs so filenames or branch names are never evaluated as statusline items.
@@ -57,11 +66,15 @@ local function escape_stl(text)
 	return (text:gsub("%%", "%%%%"))
 end
 
---- Render the current Vim mode indicator.
+--- Render the current Vim mode indicator and active macro recording register.
 ---@return string segment Mode label prefixed with a vertical bar.
 local function mode_segment()
 	local mode = vim.api.nvim_get_mode().mode
 	local label = MODE_ALIASES[mode] or "NONE"
+	local rec = vim.fn.reg_recording()
+	if rec ~= "" then
+		return ("▊ %s [REC @%s]"):format(label, rec)
+	end
 	return ("▊ %s"):format(label)
 end
 
@@ -79,6 +92,59 @@ local function git_segment()
 	local changed = status.changed or 0
 
 	return ("  %s +%d -%d ~%d "):format(escape_stl(head), added, deleted, changed)
+end
+
+--- Render optional active indicators (Grapple tag, DAP session, active Overseer tasks, Python venv)
+--- without forcing lazy-loaded plugins to load prematurely.
+---@return string segment Compact status indicators or empty string.
+local function context_segment()
+	local items = {}
+
+	if package.loaded["grapple"] then
+		local ok, grapple = pcall(require, "grapple")
+		if ok and grapple.exists() then
+			local tag = grapple.name_or_index()
+			if tag then
+				table.insert(items, ("󰛢 %s"):format(escape_stl(tostring(tag))))
+			end
+		end
+	end
+
+	if package.loaded["dap"] then
+		local ok, dap = pcall(require, "dap")
+		if ok then
+			local status = dap.status()
+			if status and status ~= "" then
+				table.insert(items, (" %s"):format(escape_stl(status)))
+			end
+		end
+	end
+
+	if package.loaded["overseer"] then
+		local ok, overseer = pcall(require, "overseer")
+		if ok then
+			local running = overseer.list_tasks({ status = "RUNNING" })
+			if #running > 0 then
+				table.insert(items, ("󰑮 %d"):format(#running))
+			end
+		end
+	end
+
+	if vim.bo.filetype == "python" and package.loaded["venv-selector"] then
+		local ok, vs = pcall(require, "venv-selector")
+		if ok and vs.venv then
+			local venv = vs.venv()
+			if venv and venv ~= "" then
+				local name = vim.fn.fnamemodify(venv, ":h:t") .. "/" .. vim.fn.fnamemodify(venv, ":t")
+				table.insert(items, (" %s"):format(escape_stl(name)))
+			end
+		end
+	end
+
+	if #items == 0 then
+		return ""
+	end
+	return " " .. table.concat(items, "  ") .. " "
 end
 
 --- Render the current buffer path and modified flag.
@@ -156,6 +222,7 @@ M.render = function()
 		mode_segment(),
 		" ",
 		git_segment(),
+		context_segment(),
 		"%=",
 		"%#StatusLineNC#",
 		file_segment(),

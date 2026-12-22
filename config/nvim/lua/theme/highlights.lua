@@ -209,6 +209,50 @@ M.apply = function(scheme)
 	-- Incline floating winbar highlights
 	set_hl(0, "InclineText", { bg = palette.bg[5], fg = palette.fg[3] })
 	set_hl(0, "InclineTextNC", { bg = palette.bg[5], fg = palette.fg[9] })
+
+	-- Code folding (nvim-ufo) and sticky context (nvim-treesitter-context)
+	set_hl(0, "UfoFoldedBg", { bg = palette.bg[4] })
+	set_hl(0, "UfoFoldedFg", { fg = palette.fg[5] })
+	set_hl(0, "UfoFoldedEllipsis", { fg = palette.cyan, bg = palette.bg[4], bold = true })
+	set_hl(0, "TreesitterContext", { bg = palette.bg[4] })
+	set_hl(0, "TreesitterContextLineNumber", { bg = palette.bg[4], fg = palette.fg[8] })
+	set_hl(0, "TreesitterContextBottom", { sp = palette.bg[7], underline = true })
+
+	-- Flash navigation highlights
+	set_hl(0, "FlashLabel", { bg = palette.magenta, fg = palette.bg[1], bold = true })
+	set_hl(0, "FlashMatch", { bg = palette.bg[6], fg = palette.fg[1] })
+	set_hl(0, "FlashCurrent", { bg = palette.blue, fg = palette.bg[1], bold = true })
+
+	-- Trouble, Aerial, and Snacks highlights
+	set_hl(0, "TroubleNormal", { bg = palette.bg[3], fg = palette.fg[3] })
+	set_hl(0, "TroubleNormalNC", { bg = palette.bg[3], fg = palette.fg[5] })
+	set_hl(0, "AerialLine", { bg = palette.bg[5], bold = true })
+	set_hl(0, "SnacksNotifierBorderInfo", { fg = palette.blue })
+	set_hl(0, "SnacksNotifierBorderWarn", { fg = palette.yellow })
+	set_hl(0, "SnacksNotifierBorderError", { fg = palette.red })
+	set_hl(0, "SnacksDashboardHeader", { fg = palette.blue })
+	set_hl(0, "SnacksDashboardKey", { fg = palette.magenta, bold = true })
+	set_hl(0, "SnacksDashboardIcon", { fg = palette.cyan })
+
+	-- DAP debugger signs and stopped execution line
+	set_hl(0, "DapBreakpoint", { fg = palette.red, bold = true })
+	set_hl(0, "DapBreakpointCondition", { fg = palette.yellow, bold = true })
+	set_hl(0, "DapBreakpointRejected", { fg = palette.bg[8] })
+	set_hl(0, "DapStopped", { fg = palette.green, bold = true })
+	set_hl(0, "DapStoppedLine", { bg = M.mix(palette.bg[3], palette.green, 0.15) })
+
+	-- Inline Git conflict markers (git-conflict.nvim)
+	set_hl(0, "DiffText", { bg = M.mix(palette.bg[3], palette.blue, 0.25) })
+	set_hl(0, "GitConflictCurrent", { bg = M.mix(palette.bg[3], palette.green, 0.18) })
+	set_hl(0, "GitConflictCurrentLabel", { bg = M.mix(palette.bg[3], palette.green, 0.35), bold = true })
+	set_hl(0, "GitConflictIncoming", { bg = M.mix(palette.bg[3], palette.blue, 0.18) })
+	set_hl(0, "GitConflictIncomingLabel", { bg = M.mix(palette.bg[3], palette.blue, 0.35), bold = true })
+
+	-- Render-Markdown headings
+	set_hl(0, "RenderMarkdownH1Bg", { bg = M.mix(palette.bg[3], palette.blue, 0.15), fg = palette.blue, bold = true })
+	set_hl(0, "RenderMarkdownH2Bg", { bg = M.mix(palette.bg[3], palette.purple, 0.15), fg = palette.purple, bold = true })
+	set_hl(0, "RenderMarkdownH3Bg", { bg = M.mix(palette.bg[3], palette.cyan, 0.15), fg = palette.cyan, bold = true })
+	set_hl(0, "RenderMarkdownCode", { bg = palette.bg[4] })
 end
 
 return M

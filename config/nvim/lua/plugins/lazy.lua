@@ -50,7 +50,9 @@ M.setup = function()
 		spec = {
 			{ import = "plugins.ui" },
 			{ import = "plugins.editor" },
+			{ import = "plugins.git" },
 			{ import = "plugins.lang" },
+			{ import = "plugins.tools" },
 		},
 		dev = {
 			path = "~/dev",

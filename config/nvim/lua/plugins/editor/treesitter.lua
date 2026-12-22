@@ -21,6 +21,8 @@ local ENSURE_PARSERS = {
 	"markdown_inline",
 	"sql",
 	"dockerfile",
+	"http",
+	"graphql",
 	"gitcommit",
 	"git_rebase",
 	"diff",
@@ -48,8 +50,7 @@ return {
 			group = vim.api.nvim_create_augroup("DotfilesTreesitterInstall", { clear = true }),
 			once = true,
 			callback = function()
-				local ft = vim.bo.filetype
-				if ft == "gitcommit" or ft == "gitrebase" then
+				if require("config.env").is_git_editor() then
 					return
 				end
 
