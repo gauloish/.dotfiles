@@ -14,7 +14,7 @@ return {
 				margin = { horizontal = 0 },
 			},
 			ignore = {
-				filetypes = { "gitcommit", "gitrebase", "oil" },
+				filetypes = { "gitcommit", "gitrebase", "oil", "NvimTree" },
 			},
 			render = function(props)
 				local path = vim.api.nvim_buf_get_name(props.buf)

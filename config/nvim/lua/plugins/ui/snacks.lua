@@ -13,19 +13,6 @@ return {
 		return {
 			bigfile = { enabled = true },
 			quickfile = { enabled = true },
-			explorer = {
-				enabled = true,
-				replace_netrw = false,
-			},
-			picker = {
-				enabled = true,
-				sources = {
-					explorer = {
-						hidden = true,
-						ignored = false,
-					},
-				},
-			},
 			notifier = {
 				enabled = true,
 				timeout = 3000,
@@ -46,7 +33,7 @@ return {
 				preset = {
 					keys = {
 						{ icon = " ", key = "f", desc = "Find File", action = ":Telescope find_files" },
-						{ icon = " ", key = "e", desc = "File Explorer", action = ":lua Snacks.explorer()" },
+						{ icon = " ", key = "e", desc = "File Explorer", action = ":NvimTreeToggle" },
 						{ icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
 						{ icon = " ", key = "g", desc = "Find Text", action = ":Telescope live_grep" },
 						{ icon = " ", key = "p", desc = "Projects", action = ":NeovimProjectDiscover" },
@@ -60,13 +47,6 @@ return {
 		}
 	end,
 	keys = {
-		{
-			"<leader>e",
-			function()
-				Snacks.explorer()
-			end,
-			desc = "Toggle file explorer (Snacks)",
-		},
 		{
 			"<C-\\>",
 			function()

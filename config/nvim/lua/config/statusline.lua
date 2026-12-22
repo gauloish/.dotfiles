@@ -57,8 +57,7 @@ local MINIMAL_FILETYPES = {
 	dbui = true,
 	codecompanion = true,
 	snacks_dashboard = true,
-	snacks_picker_list = true,
-	snacks_picker_input = true,
+	NvimTree = true,
 }
 
 --- Escape percent signs so filenames or branch names are never evaluated as statusline items.
