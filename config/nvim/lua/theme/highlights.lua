@@ -233,6 +233,11 @@ M.apply = function(scheme)
 	set_hl(0, "SnacksDashboardHeader", { fg = palette.blue })
 	set_hl(0, "SnacksDashboardKey", { fg = palette.magenta, bold = true })
 	set_hl(0, "SnacksDashboardIcon", { fg = palette.cyan })
+	set_hl(0, "SnacksPickerList", { bg = palette.bg[3], fg = palette.fg[3] })
+	set_hl(0, "SnacksPickerInput", { bg = palette.bg[3], fg = palette.fg[3] })
+	set_hl(0, "SnacksPickerBorder", { fg = palette.bg[10] })
+	set_hl(0, "SnacksPickerDir", { fg = palette.bg[9] })
+	set_hl(0, "SnacksPickerMatch", { fg = palette.cyan, bold = true })
 
 	-- DAP debugger signs and stopped execution line
 	set_hl(0, "DapBreakpoint", { fg = palette.red, bold = true })

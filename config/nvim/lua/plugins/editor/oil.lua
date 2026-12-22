@@ -8,7 +8,7 @@ return {
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	keys = {
 		{ "-", "<cmd>Oil<cr>", desc = "Open parent directory (Oil)" },
-		{ "<leader>e", "<cmd>Oil --float<cr>", desc = "Open file explorer (Oil float)" },
+		{ "<leader>E", "<cmd>Oil --float<cr>", desc = "Open directory buffer (Oil float)" },
 	},
 	---@module 'oil'
 	---@type oil.SetupOpts
