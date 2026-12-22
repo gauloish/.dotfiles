@@ -1,5 +1,5 @@
---------------- Initialize Configuration ---------------
-
-require("config.setup")
-require("config.mappings")
-require("config.commands")
+--- Core Neovim configuration loader.
+require("config.options")
+require("config.keymaps")
+require("config.autocmds")
+require("config.statusline").setup()
