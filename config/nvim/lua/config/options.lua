@@ -17,6 +17,19 @@ vim.opt.winborder = "rounded"
 vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
 
+-- Folding defaults compatible with nvim-ufo
+vim.opt.foldcolumn = "1"
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldenable = true
+vim.opt.fillchars = {
+	eob = " ",
+	fold = " ",
+	foldopen = "",
+	foldsep = " ",
+	foldclose = "",
+}
+
 -- Splits
 vim.opt.splitright = true
 vim.opt.splitbelow = true
@@ -33,7 +46,7 @@ vim.opt.smartindent = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
--- Responsiveness, persistence, and clipboard
+-- Responsiveness, persistence, sessions, and clipboard
 vim.opt.timeout = true
 vim.opt.timeoutlen = 300
 vim.opt.updatetime = 250
@@ -41,3 +54,4 @@ vim.opt.undofile = true
 vim.opt.confirm = true
 vim.opt.clipboard = "unnamedplus"
 vim.opt.completeopt = { "menu", "menuone", "noselect" }
+vim.opt.sessionoptions = { "buffers", "curdir", "folds", "globals", "help", "tabpages", "winsize" }
