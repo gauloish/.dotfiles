@@ -68,8 +68,7 @@ return {
 			"mason-org/mason-lspconfig.nvim",
 		},
 		config = function()
-			local ft = vim.bo.filetype
-			local is_git_session = ft == "gitcommit" or ft == "gitrebase"
+			local is_git_session = require("config.env").is_git_editor()
 
 			require("mason-tool-installer").setup({
 				ensure_installed = ENSURE_TOOLS,
