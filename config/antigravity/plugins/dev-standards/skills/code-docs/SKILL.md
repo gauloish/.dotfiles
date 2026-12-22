@@ -36,6 +36,7 @@ Read **only** the reference file matching the target file's language:
 
 - **Python:** [references/python.md](./references/python.md)
 - **Bash / Shell:** [references/bash.md](./references/bash.md)
+- **Lua:** [references/lua.md](./references/lua.md)
 - **TypeScript / JavaScript:** [references/typescript-javascript.md](./references/typescript-javascript.md)
 - **Rust:** [references/rust.md](./references/rust.md)
 - **Go:** [references/go.md](./references/go.md)

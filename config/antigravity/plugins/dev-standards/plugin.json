@@ -2,7 +2,7 @@
   "name": "dev-standards",
   "displayName": "Software Engineering Standards",
   "description": "Core engineering guardrails and on-demand skills for atomic Conventional Commits (git-commits) and idiomatic multi-language code documentation (code-docs).",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "gauloish",
   "disabled": false,
   "suggestedPrompts": [
