@@ -12,7 +12,6 @@ source "${SCRIPT_DIR}/../utils/core.sh"
 
 readonly -a NEOVIM_PACKAGES=(
     "neovim"
-    "python3-neovim"
 )
 
 is_neovim_installed() {
