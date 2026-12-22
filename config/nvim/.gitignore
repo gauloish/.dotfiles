@@ -1,2 +1,2 @@
-# Runtime lockfile and plugin cache
-lazy-lock.json
+# Temporary Neovim runtime logs
+nvim.log
